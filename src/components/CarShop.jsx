@@ -1,6 +1,18 @@
+import {  ShoppingCartIcon } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 
 const CarShop = () => {
+
+    const navItems = [
+        {id: 1, name: 'Home', href: '/'},
+        {id: 2, name: 'About', href: '/about'},
+        {id: 3, name: 'Contact', href: '/contact'},
+    ]
+
+
+
+
+
     const cars = [
         {id: 1, name: 'Toyota', price: 10000},
         {id: 2, name: 'Honda', price: 20000},
@@ -12,7 +24,8 @@ const CarShop = () => {
         {id: 8, name: 'Audi', price: 80000},
         {id: 9, name: 'Volkswagen', price: 90000},
         {id: 10, name: 'Peugeot', price: 100000},
-        {id: 12, name: 'Audi A3', price: 150000},
+        {id: 11, name: 'Audi A3', price: 150000},
+        {id: 12, name: ' BMW', price: 190000},
     ]
 
     const [cart, setCart] = useState([])
@@ -31,16 +44,18 @@ const CarShop = () => {
         }
     }
 
-    const removeCart = (id) => {
-        const newList = cart.filter(item => item.id !== id)
-            setCart(newList)
-            localStorage.setItem('carCart', JSON.stringify(newList))
-        
-    }
-
 
   return (
     <div className="p-10 bg-gray-100 min-h-screen">
+        <nav className='flex justify-center gap-4'>
+            {navItems.map(item => (
+                <a key={item.id} href={item.href}>{item.name}</a>
+            ))}
+
+            <a href='/cart' className='flex items-center gap-2'><ShoppingCartIcon />{cart.length}</a>
+        </nav>
+
+        
       <h1 className="text-3xl font-bold mb-5">Automobile Showroom</h1>
 
       {/* SHOW THE CARS */}
@@ -57,25 +72,7 @@ const CarShop = () => {
             </button>
           </div>
         ))}
-      </div>
-
-      {/* THE CART SECTION */}
-      <div className="mt-10 bg-white p-5 rounded-lg border-2 border-blue-500">
-        <h2 className="text-2xl font-bold mb-4 text-blue-800">My Selected Cars ({cart.length})</h2>
-        {cart.length === 0 ? <p>Your list is empty</p> : (
-          cart.map(item => (
-            <div key={item.id} className="flex justify-between border-b py-2">
-              <span>{item.name}</span>
-              <button 
-                onClick={() => removeCart(item.id)}
-                className="text-red-500 font-bold"
-              >
-                Remove
-              </button>
-            </div>
-          ))
-        )}
-      </div>
+      </div>       
     </div>
 
   )
